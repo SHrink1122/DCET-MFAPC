@@ -1,0 +1,122 @@
+//时不变参数
+mu = 7.05; tau = 0.4; rou = 0.1; G = 1.5; Ts = 0.005; sigma = 0; L = 1; lamda = 7.772;mudf=0.00005;mydf = 0.003;delta=0.0001;k_c = 3;k_r = 2;chi = 0.5;h=250;
+d0(1) = 8; d0(2) = 16; d0(3) = 24; d0(4) = 32; d0(5) = 40; 
+k_c(1,1) = 3;k_c(2,1) = 3;k_c(3,1) = 3;k_c(4,1) = 3;k_c(5,1) = 3;
+k_r(1,1) = 2;k_r(2,1) = 2;k_r(3,1) = 2;k_r(4,1) = 2;k_r(5,1) = 2;
+x0(1) = 40.6; v0(1) = 1.2;
+x(1,1) = 32.6; x(2,1) = 23.2; x(3,1) = 16.1; x(4,1) = 7.8; x(5,1) = 0;
+v(1,1) = 1; v(2,1) = 1; v(3,1) = 1; v(4,1) = 1; v(5,1) = 1;
+u(1,1) = 0; u(2,1) = 0; u(3,1) = 0; u(4,1) = 0; u(5,1) = 0;
+phi(1,1) = 2; phi(2,1) = 2; phi(3,1) = 2; phi(4,1) = 2; phi(5,1) = 2;
+//时不变轨迹
+figure(1)
+plot(x0,'r','linewidth',1)
+axis([1,20000,0,180])
+xlabel('time') 
+ylabel('the trajectories of position')
+hold on
+plot(x(1, :),'b','linewidth',1)
+hold on
+plot(x(2, :),'g','linewidth',1)
+hold on
+plot(x(3, :),'y','linewidth',1)
+hold on
+plot(x(4, :),'Color','#A500EB','linewidth',1)
+hold on
+plot(x(5, :),'','linewidth',1)
+legend('x0(k)','x1(k)','x2(k)','x3(k)','x4(k)','x5(k)')
+//时不变v
+figure(2)
+plot(v0,'r','linewidth',1)
+axis([1,20000,-1,2])
+xlabel('time') 
+ylabel('the trajectories of velocity')
+hold on
+plot(v(1, :),'b','linewidth',1)
+hold on
+plot(v(2, :),'g','linewidth',1)
+hold on
+plot(v(3, :),'y','linewidth',1)
+hold on
+plot(v(4, :),'Color','#A500EB','linewidth',1)
+hold on
+plot(v(5, :),'','linewidth',1)
+legend('v0(k)','v1(k)','v2(k)','v3(k)','v4(k)','v5(k)')
+//时不变e
+figure(3)
+axis([1,20000,-3,1.5])
+xlabel('time') 
+ylabel('the trajectories of errors')
+plot(e(1, :),'b','linewidth',1)
+hold on
+plot(e(2, :),'g','linewidth',1)
+hold on
+plot(e(3, :),'y','linewidth',1)
+hold on
+plot(e(4, :),'Color','#A500EB','linewidth',1)
+hold on
+plot(e(5, :),'','linewidth',1)
+legend('e1(k)','e2(k)','e3(k)','e4(k)','e5(k)')
+//时不变u
+figure(1)
+axis([1,20000,0,180])
+xlabel('time') 
+ylabel('the trajectories of u')
+plot(u(1, :),'b','linewidth',1)
+hold on
+plot(u(2, :),'g','linewidth',1)
+hold on
+plot(u(3, :),'y','linewidth',1)
+hold on
+plot(u(4, :),'Color','#A500EB','linewidth',1)
+hold on
+plot(u(5, :),'','linewidth',1)
+legend('u1(k)','u2(k)','u3(k)','u4(k)','u5(k)')
+//时不变y
+figure(1)
+plot(y0,'r','linewidth',1)
+axis([1,20000,0,180])
+xlabel('time') 
+ylabel('the trajectories of y')
+hold on
+plot(y(1, :),'b','linewidth',1)
+hold on
+plot(y(2, :),'g','linewidth',1)
+hold on
+plot(y(3, :),'y','linewidth',1)
+hold on
+plot(y(4, :),'Color','#A500EB','linewidth',1)
+hold on
+plot(y(5, :),'','linewidth',1)
+legend('y0(k)','y1(k)','y2(k)','y3(k)','y4(k)','y5(k)')
+//时不变miu
+figure(1)
+axis([1,20000,-0.03,0.01])
+xlabel('time') 
+ylabel('the trajectories of \upsilon')
+hold on
+plot(miu(1, :),'b','linewidth',1)
+hold on
+plot(miu(2, :),'g','linewidth',1)
+hold on
+plot(miu(3, :),'y','linewidth',1)
+hold on
+plot(miu(4, :),'Color','#A500EB','linewidth',1)
+hold on
+plot(miu(5, :),'','linewidth',1)
+legend('\upsilon1(k)','\upsilon2(k)','\upsilon3(k)','\upsilon4(k)','\upsilon5(k)')
+//时不变触发
+for p=2:1:index_kc(2)
+    trigger_kc_2(k_c(2,p))=k_c(2,p);
+    trigger_kc_gap_2(k_c(2,p))=k_c(2,p)-k_c(2,p-1);
+end
+for p=2:1:index_kr(2)
+   trigger_kr_2(k_r(2,p))=k_r(2,p);
+    trigger_kr_gap_2(k_r(2,p))=k_r(2,p)-k_r(2,p-1);
+end
+figure(1)
+stem(trigger_kc_2,trigger_kc_gap_2);
+axis([1,2000,0,30]);
+figure(2)
+stem(trigger_kr_2,trigger_kr_gap_2);
+axis([1,2000,0,30]);
